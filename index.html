@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cevicherías Puerto Bolívar</title>
+    <style>
+        /* ================= CSS: ESTILO MARINERO ================= */
+        :root {
+            --azul-marino: #0b3d91;
+            --azul-claro: #0077be;
+            --arena: #f4e8d3;
+            --blanco: #ffffff;
+            --rojo-nautico: #d32f2f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--arena);
+            color: #333;
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: var(--azul-marino);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--blanco);
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--arena);
+            border-bottom: 2px solid var(--rojo-nautico);
+        }
+
+        /* Sección Portada (Hero) */
+        .hero {
+            background: linear-gradient(rgba(11, 61, 145, 0.7), rgba(0, 119, 190, 0.7)), url('https://images.unsplash.com/photo-1544253164-8393e36e1b65?auto=format&fit=crop&w=1200&q=80') center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            text-align: center;
+            padding: 20px;
+            border-bottom: 10px solid var(--rojo-nautico);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: var(--azul-marino);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            border-bottom: 3px dashed var(--azul-claro);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .center-title {
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Menú de Platos */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .plato-card {
+            background-color: var(--blanco);
+            border: 2px solid var(--azul-claro);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .plato-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--rojo-nautico);
+        }
+
+        .emoji-marisco {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .plato-card h3 {
+            color: var(--azul-marino);
+            margin-bottom: 10px;
+        }
+
+        .plato-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Formulario y Contacto */
+        .contacto-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--azul-marino);
+        }
+
+        .info-contacto, .formulario {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-contacto h3 {
+            color: var(--rojo-nautico);
+            margin-bottom: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: var(--rojo-nautico);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: var(--azul-marino);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--azul-marino);
+            color: var(--blanco);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header>
+        <div class="logo">⚓ Cevicherías Machala</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Nuestro Menú</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#contactos">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Inicio / Portada -->
+    <section id="inicio" class="hero">
+        <h1>Distribución del Mejor Pescado 🦐</h1>
+        <p>El sabor auténtico de la costa ecuatoriana directo a tu paladar. Visita nuestra matriz o nuestra famosa sucursal.</p>
+    </section>
+
+    <!-- Menú de Mariscos -->
+    <section id="menu">
+        <div class="center-title">
+            <h2>Platos Tradicionales ⛵</h2>
+        </div>
+        <div class="menu-grid">
+            <div class="plato-card">
+                <div class="emoji-marisco">🦐</div>
+                <h3>Ceviche de Camarón</h3>
+                <p>El clásico de Machala. Camarones frescos con limón, cebolla colorada, tomate y cilantro. Servido con chifles.</p>
+            </div>
+            <div class="plato-card">
+                <div class="emoji-marisco">🐟</div>
+                <h3>Encebollado de Pescado</h3>
+                <p>El levanta muertos ecuatoriano. Caldo de albacora con yuca, cebolla y un toque de limón.</p>
+            </div>
+            <div class="plato-card">
+                <div class="emoji-marisco">🦑</div>
+                <h3>Arroz Marinero</h3>
+                <p>Una fiesta del mar. Arroz frito con camarón, calamar, conchas, mejillones y especias criollas.</p>
+            </div>
+            <div class="plato-card">
+                <div class="emoji-marisco">🦪</div>
+                <h3>Conchas Asadas</h3>
+                <p>Recién salidas del manglar. Asadas al carbón con un toque de ajo y limón, un manjar de la provincia de El Oro.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="ubicacion">
+        <div class="center-title">
+            <h2>Ubicación 📍</h2>
+        </div>
+        <div class="plato-card" style="text-align: center; border-color: var(--rojo-nautico);">
+            <h3>Cevichería barrio Santa Elena-Machala</h3>
+            <p style="margin-top: 15px; font-size: 1.1rem;">
+                🚢 <strong>Nuestra Sucursal Principal:</strong><br>
+                Nos encontramos ubicados en el corazón del Barrio Santa Elena, en Machala, Provincia de El Oro.<br>
+                ¡Te esperamos con los mariscos más frescos del puerto!
+            </p>
+        </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- INICIO DE ZONA DE CONTACTOS PARA EDITAR (EXAMEN)        -->
+    <!-- ======================================================= -->
+    <section id="contactos">
+        <div class="center-title">
+            <h2>Contáctanos ⚓</h2>
+        </div>
+        
+        <div class="contacto-container">
+            <!-- EDITAR ESTOS DATOS DE CONTACTO -->
+            <div class="info-contacto">
+                <h3>Datos de la Sucursal</h3>
+                <p><strong>Nombre:</strong> Cevichería barrio Santa Elena-Machala</p>
+                <p><strong>Teléfono:</strong> (07) 200-XXXX <!-- Reemplaza las X con tu número --></p>
+                <p><strong>WhatsApp:</strong> +593 99 999 9999 <!-- Edita tu número aquí --></p>
+                <p><strong>Correo:</strong> info@cevicheria-machala.com <!-- Edita tu correo aquí --></p>
+                <p><strong>Horario:</strong> Lunes a Domingo, de 08:00 AM a 15:00 PM</p>
+            </div>
+            <!-- FIN DE EDICIÓN DE DATOS -->
+
+            <div class="formulario">
+                <h3>Envíanos un mensaje (Simulación)</h3>
+                <form id="contactForm">
+                    <input type="text" id="nombre" placeholder="Tu Nombre" required>
+                    <input type="email" id="correo" placeholder="Tu Correo Electrónico" required>
+                    <textarea id="mensaje" rows="4" placeholder="¿Qué plato de mariscos deseas pedir?" required></textarea>
+                    <button type="submit">Enviar Mensaje en Botella 🍾</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- ======================================================= -->
+    <!-- FIN DE ZONA DE CONTACTOS                                -->
+    <!-- ======================================================= -->
+
+    <footer>
+        <p>© 2026 Cevicherías Machala-Ecuador. Todos los derechos reservados. | Proyecto de Examen</p>
+    </footer>
+
+    <!-- ================= JS: DINAMISMO ================= -->
+    <script>
+        // Función dinámica para el formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            // Prevenimos que la página se recargue (comportamiento por defecto)
+            event.preventDefault();
+            
+            // Obtenemos el nombre ingresado
+            const nombre = document.getElementById('nombre').value;
+            
+            // Generamos una alerta dinámica (interacción JS)
+            alert("¡Ahoy marinero " + nombre + "! ⚓\nTu mensaje ha llegado a la Cevichería Santa Elena-Machala. Nos pondremos en contacto pronto.");
+            
+            // Limpiamos el formulario
+            this.reset();
+        });
+    </script>
+</body>
+</html>
